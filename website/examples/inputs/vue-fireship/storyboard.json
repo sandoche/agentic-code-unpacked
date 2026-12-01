@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "title": "Vue Vapor and the ghost shift",
+  "shots": [
+    {
+      "kind": "image",
+      "title": "The ghost shift",
+      "image": "ghost-shift.webp",
+      "cues": [
+        "You close your inbox. Is its unread counter still on the clock?",
+        "If it is, congratulations. Your interface employs a ghost."
+      ],
+      "evidence": [
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    },
+    {
+      "kind": "punch",
+      "title": "One switch in Vue Vapor",
+      "labels": [
+        "open = true    →    Inbox",
+        "open = false   →    Archive"
+      ],
+      "cues": [
+        "Take an inbox with a counter inside a conditional branch.",
+        "Flip one flag and the archive takes its place. Follow that switch."
+      ],
+      "evidence": [
+        "file-d5904025ee59-head-L28-L58",
+        "symbol-a06e7ef59ac1328f-source",
+        "file-c70c9af04ff5-head-L10-L37"
+      ]
+    },
+    {
+      "kind": "code",
+      "title": "What does the compiler keep?",
+      "lines": [
+        52,
+        53
+      ],
+      "cues": [
+        "First, the compiler saves the condition. That's the question to ask later.",
+        "It also saves the positive branch. That's what to build for a yes."
+      ],
+      "evidence": [
+        "file-d5904025ee59-head-L28-L58"
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "Hand the decision to the browser",
+      "labels": [
+        "condition",
+        "branch builders",
+        "createIf"
+      ],
+      "cues": [
+        "Code generation turns the question into a function it can call.",
+        "Each branch gets a builder. The archive is the optional second one.",
+        "The generated code hands those pieces to a runtime helper called create if."
+      ],
+      "evidence": [
+        "symbol-a06e7ef59ac1328f-source"
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "Now flip the flag",
+      "labels": [
+        "flag changes",
+        "pick builder",
+        "update fragment"
+      ],
+      "cues": [
+        "At runtime, a render effect watches the condition in this dynamic case.",
+        "When open goes false, it picks the archive builder.",
+        "The fragment gets that builder. If the branch key is the same, it returns early."
+      ],
+      "evidence": [
+        "file-c70c9af04ff5-head-L10-L37",
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    },
+    {
+      "kind": "image",
+      "title": "Fire the ghost?",
+      "image": "ghost-shift.webp",
+      "cues": [
+        "This time the key changed. Quick prediction.",
+        "If Vue only removed the inbox from the page, who would stop its counter?"
+      ],
+      "evidence": [
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    },
+    {
+      "kind": "code",
+      "title": "The old branch clocks out",
+      "lines": [
+        55,
+        56
+      ],
+      "cues": [
+        "Here it is. Stop the old scope. That shuts down its reactive effects.",
+        "Then remove its nodes from the parent. The counter and its screen leave together."
+      ],
+      "evidence": [
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    },
+    {
+      "kind": "code",
+      "title": "Give the archive its own shift",
+      "lines": [
+        60,
+        62
+      ],
+      "cues": [
+        "The replacement gets a fresh effect scope.",
+        "Run the archive builder inside it, so its effects belong to this branch.",
+        "Insert its nodes at the anchor, the bookmark for this spot on the page."
+      ],
+      "evidence": [
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    },
+    {
+      "kind": "punch",
+      "title": "Next time a branch vanishes…",
+      "labels": [
+        "Who owns its effects?",
+        "The branch scope."
+      ],
+      "cues": [
+        "Ask one review question. Who owns the work behind the screen?",
+        "In this Vapor path, the branch scope does. End the shift, then swap the screen."
+      ],
+      "evidence": [
+        "file-0dd3482ecc41-head-L12-L78"
+      ]
+    }
+  ]
+}

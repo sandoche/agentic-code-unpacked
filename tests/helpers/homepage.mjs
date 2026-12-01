@@ -10,7 +10,14 @@ export async function checkHomepage(browser,url,{screenshots}={}){
  try{
   await page.goto(url);await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('h1').textContent(),'Your PR is a monster.');
-  assert.equal(await page.locator('section.skill-section').count(),5);
+  assert.equal(await page.locator('section.skill-section').count(),6);
+  const video = page.locator('#fireship-walkthrough video');
+  await video.evaluate(async element => { element.muted = true; await element.play(); });
+  await page.waitForFunction(() => document.querySelector('#fireship-walkthrough video').currentTime > 0.1);
+  assert.ok(await video.evaluate(element => {
+    element.pause();
+    return [...element.textTracks].some(track => track.mode === 'showing' && track.cues?.length > 0);
+  }));
   assert.equal(await page.getByRole('tab').count(),0,'skills must be visible in sequence');
   assert.equal(await page.locator('.case-card').count(),3);
   assert.equal(await page.locator('.hero-run a[href="https://github.com/sandoche/react/pull/1"]').count(),1);
@@ -131,7 +138,7 @@ export async function checkHomepage(browser,url,{screenshots}={}){
  const noScript=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:812}});
  try{
   const page=await noScript.newPage();await page.goto(url);
-  assert.equal(await page.locator('section.skill-section').count(),5);
+  assert.equal(await page.locator('section.skill-section').count(),6);
   await page.locator('.faq-list summary').first().click();assert.equal(await page.locator('.faq-list details').first().getAttribute('open'),'');
   await page.goto(url+'/showcase/silk-gzip/');assert.match(await page.locator('.prose').innerText(),/31 input bytes/);
  }finally{await noScript.close();}

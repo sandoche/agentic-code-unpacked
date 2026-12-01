@@ -38,6 +38,14 @@ The native Claude plugin command is `/code-unpacked:code-unpacked`. Outputs use 
 
 Produces an offline HTML tour with an overview, review order, and chapters containing focused source excerpts. Use `/walkthrough video codebase` to export the same explanation as a silent 1080p MP4 with SRT/VTT captions. Video requires FFmpeg on PATH.
 
+## Fireship walkthrough
+
+`/fireship-walkthrough pr https://github.com/owner/repo/pull/123 --draft`
+
+In Codex, try `$fireship-walkthrough docs checkout --files src/checkout.ts`. The agent traces one behavior, writes the narration, and renders a 720p MP4 with the stock Bella voice (`af_bella`) from Kokoro-82M. Short code reveals, flow diagrams, measured comparisons and original visual jokes give each cut a purpose. The MP4 contains selectable English subtitles. A WebVTT sidecar, poster and source-linked HTML transcript sit beside it under the target's `fireship-walkthrough/` output directory.
+
+Rendering uses FFmpeg with libx264 and uv with Python 3.10–3.13. The first run downloads about 354 MB of model and voice weights plus Python dependencies. Synthesis then runs locally on CPU. The standalone skill includes its own copy of the source collector. [Watch the Vue Vapor example](https://codeunpacked.san.cx/showcase/vue-vapor/#try-vue-fireship)
+
 ## Reverse-design
 
 `/reverse-design branch feature/login --base main`

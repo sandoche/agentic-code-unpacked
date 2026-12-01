@@ -1,6 +1,6 @@
 # Real viewer snapshots
 
-The site publishes eight viewers selected from three actual Code Unpacked runs. The source revisions, original downloads, excerpt scope, file sizes and SHA-256 hashes live in provenance.json. Production builds check this inventory before Astro runs.
+The site publishes eight HTML viewers from three Code Unpacked runs and a narrated video generated on the Vue run's pinned revision. The source revisions, downloads, excerpt scope, file sizes and SHA-256 hashes live in provenance.json. Production builds check this inventory before Astro runs.
 
 - React: https://github.com/sandoche/react/pull/1
 - Vue: https://github.com/sandoche/core/pull/1
@@ -9,6 +9,8 @@ The site publishes eight viewers selected from three actual Code Unpacked runs. 
 Vue and React source statistics exclude the two artifact commits added to each fork. Silk's captured merge base differs from the PR base ref; both are retained in the inventory. Page loads and production builds do not fetch GitHub data or original bundles. Source links and downloads are user-initiated.
 
 ## What is published
+
+The Vue video follows one dynamic `v-if` through the compiler and runtime. Its authored storyboard and original ghost illustration live in `inputs/vue-fireship/`. To reproduce the cut, collect the Vue showcase PR with `--head 3a3bd842cad433462697f329c3dceaf274b3847d` or reuse its captured context. Run the standalone renderer with that context and `inputs/vue-fireship/storyboard.json` as its content. It synthesizes the English narration locally using Kokoro-82M's Bella voice. The site serves the resulting MP4, WebVTT, poster and source-linked transcript.
 
 Two complete HTML viewers are byte-for-byte copies of the published run outputs. The three complete walkthroughs and Silk quiz have recorded CSS-only mobile wrapping fixes. The React map and comic are explicit excerpts rendered with the repository's canonical skill renderers; the map also wraps its source-provenance footer on narrow screens.
 

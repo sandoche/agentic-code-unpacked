@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fireship Walkthrough"
+  short_description: "Make a fast, narrated code video with subtitles"
+  default_prompt: "Use $fireship-walkthrough to turn this PR into a short, source-backed video."
+metadata:
+  version: "0.3.0"

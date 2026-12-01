@@ -2,6 +2,16 @@ import { z } from "astro/zod";
 import inventory from "../../examples/provenance.json" with { type: "json" };
 const format = z.enum(["walkthrough", "reverse-design", "code-map", "review-quiz", "xkcd"]);
 const url = z.url();
+const examplePath = z.string().startsWith("/examples/");
+const exampleBase = z.object({
+  id: z.string(),
+  run: z.string(),
+  title: z.string(),
+  src: examplePath,
+  scope: z.string(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  bytes: z.number().int().positive(),
+});
 export const inventorySchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -25,23 +35,24 @@ export const inventorySchema = z
       }),
     ),
     examples: z.array(
-      z.object({
-        id: z.string(),
-        run: z.string(),
-        format,
-        title: z.string(),
-        src: z.string().startsWith("/examples/"),
-        scope: z.string(),
-        excerpt: z.boolean(),
-        presentationFix: z.string().optional(),
-        originalSha256: z
-          .string()
-          .regex(/^[a-f0-9]{64}$/)
-          .optional(),
-        originalArtifact: url,
-        sha256: z.string().regex(/^[a-f0-9]{64}$/),
-        bytes: z.number().int().positive(),
-      }),
+      z.union([
+        exampleBase.extend({
+          format,
+          excerpt: z.boolean(),
+          presentationFix: z.string().optional(),
+          originalSha256: z
+            .string()
+            .regex(/^[a-f0-9]{64}$/)
+            .optional(),
+          originalArtifact: url,
+        }),
+        exampleBase.extend({
+          format: z.literal("fireship-walkthrough"),
+          poster: examplePath,
+          captions: examplePath,
+          transcript: examplePath,
+        }),
+      ]),
     ),
   })
   .superRefine((value, context) => {

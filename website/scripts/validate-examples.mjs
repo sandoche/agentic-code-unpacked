@@ -11,7 +11,11 @@ for (const example of inventory.examples) {
   assert.ok(!ids.has(example.id), "Duplicate example ID");
   ids.add(example.id);
   assert.ok(inventory.runs[example.run], "Missing run");
-  assert.match(example.src, /^\/examples\/[a-z-]+\/index\.html$/);
+  const video = example.format === "fireship-walkthrough";
+  assert.match(
+    example.src,
+    video ? /^\/examples\/[a-z-]+\/walkthrough\.mp4$/ : /^\/examples\/[a-z-]+\/index\.html$/,
+  );
   const bytes = await readFile(path.join(root, "public", example.src));
   assert.equal(bytes.length, example.bytes, example.id + " byte count");
   assert.equal(
@@ -20,7 +24,7 @@ for (const example of inventory.examples) {
     example.id + " hash",
   );
   assert.ok(
-    bytes.toString().includes(inventory.runs[example.run].sourceHead),
+    bytes.includes(Buffer.from(inventory.runs[example.run].sourceHead)),
     example.id + " source revision",
   );
   if (example.presentationFix) {
@@ -40,7 +44,16 @@ for (const example of inventory.examples) {
       example.id + " content is unchanged outside the CSS patch",
     );
   }
-  if (["react", "vue"].includes(example.run)) {
+  if (video) {
+    const sidecar = (file) => readFile(path.join(root, "public", file));
+    assert.ok((await sidecar(example.poster)).length > 0);
+    assert.match((await sidecar(example.captions)).toString(), /^WEBVTT/);
+    assert.ok(
+      (await sidecar(example.transcript)).includes(
+        Buffer.from(inventory.runs[example.run].sourceHead),
+      ),
+    );
+  } else if (["react", "vue"].includes(example.run)) {
     const repo = inventory.runs[example.run].repository;
     assert.ok(example.originalArtifact.startsWith("https://github.com/" + repo + "/raw/"));
   }

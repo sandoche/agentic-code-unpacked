@@ -5,7 +5,8 @@ import { syncCompiledRuntime } from './compile-runtime.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PRESENTATION_SKILLS = ['walkthrough', 'reverse-design', 'code-map', 'review-quiz', 'xkcd'];
-export const SKILLS = [...PRESENTATION_SKILLS, 'code-unpacked'];
+const standaloneVideo = 'fireship-walkthrough';
+export const SKILLS = [...PRESENTATION_SKILLS, standaloneVideo, 'code-unpacked'];
 
 export async function skillFiles(directory, { excludeSource = false } = {}) {
   const output = [];
@@ -40,7 +41,7 @@ async function syncGenerated(target, files, check) {
 }
 
 export async function buildSkills({ check = false } = {}) {
-  await syncCompiledRuntime(PRESENTATION_SKILLS, { check });
+  await syncCompiledRuntime([...PRESENTATION_SKILLS, standaloneVideo], { check });
   const source = path.join(ROOT, 'packages', 'core');
   const runtime = new Map(await Promise.all((await skillFiles(source, { excludeSource: true })).map(async name => [name, await readFile(path.join(source, name))])));
   for (const skill of SKILLS) await syncGenerated(path.join(ROOT, 'skills', skill, 'runtime'), runtime, check);
