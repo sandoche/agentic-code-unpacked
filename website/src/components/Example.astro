@@ -14,32 +14,51 @@ const caseSlug =
 <figure class="real-example" id={"try-" + id} data-example={id}>
   <div class="example-toolbar">
     <span>
-      <strong>{run.name}</strong> / {example.format === "xkcd" ? "comics" : example.format}
+      <strong>{run.name}</strong> /{" "}
+      {example.format === "xkcd"
+        ? "comics"
+        : example.format === "fireship-walkthrough"
+          ? "narrated video"
+          : example.format}
     </span>
     <a href={example.src + start} target="_blank" rel="noopener">
       Open full size <span aria-hidden="true">↗</span>
     </a>
   </div>
-  <iframe
-    src={example.src + start}
-    title={example.title + " — actual Code Unpacked viewer"}
-    loading="lazy"
-    allowfullscreen
-  ></iframe>
+  {example.format === "fireship-walkthrough" ? (
+    <video controls playsinline preload="none" poster={example.poster} aria-label={example.title}>
+      <source src={example.src} type="video/mp4" />
+      <track kind="captions" src={example.captions} srclang="en" label="English" default />
+      <a href={example.src}>Download the video</a>
+    </video>
+  ) : (
+    <iframe
+      src={example.src + start}
+      title={example.title + " — actual Code Unpacked viewer"}
+      loading="lazy"
+      allowfullscreen
+    ></iframe>
+  )}
   <figcaption>
     <p>
       <strong>
-        {example.excerpt
-          ? "Real run, excerpt."
-          : example.presentationFix
-            ? "Published run, mobile layout fixed."
-            : "Original published viewer."}
+        {example.format === "fireship-walkthrough"
+          ? example.title + "."
+          : example.excerpt
+            ? "Real run, excerpt."
+            : example.presentationFix
+              ? "Published run, mobile layout fixed."
+              : "Original published viewer."}
       </strong>{" "}
       {example.scope}
     </p>
     <div>
       <a href={run.prUrl}>View PR</a>
-      <a href={example.originalArtifact}>Download original</a>
+      {example.format === "fireship-walkthrough" ? (
+        <a href={example.transcript}>Read the transcript and source</a>
+      ) : (
+        <a href={example.originalArtifact}>Download original</a>
+      )}
       <a href={"/showcase/" + caseSlug + "/"}>Read the case study</a>
     </div>
   </figcaption>

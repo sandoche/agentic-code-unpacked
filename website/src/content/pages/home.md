@@ -1,7 +1,7 @@
 ---
 seo:
   title: "Code Unpacked — Your PR is a monster."
-  description: "Five open-source skills for understanding big pull requests. Try real walkthroughs, design docs, code maps, quizzes and comics from React, Vue and Silk."
+  description: "Six ways to understand big pull requests. Watch a narrated Vue Vapor walkthrough or explore design docs, code maps, quizzes and comics from real PRs."
   image: /og/home-v2.jpg
   imageAlt: "Code Unpacked: Your PR is a monster. Three illustrated creatures made from code diffs."
 brand: Code Unpacked
@@ -12,7 +12,7 @@ navigation:
   - { label: GitHub, href: "https://github.com/sandoche/agentic-code-unpacked" }
 hero:
   title: Your PR is a monster.
-  description: "Five ways to understand it before you type “LGTM”."
+  description: "Six ways to understand it before you type “LGTM”."
   primary: { label: Install the skills, href: "#install" }
   secondary: { label: Try a real example, href: "#skills" }
   note: Just one more file.
@@ -25,6 +25,13 @@ skills:
     command: /walkthrough
     example: silk-walkthrough
     instruction: "Try it: use Next to follow Silk's fast decoder from its guard rails into the code."
+  - id: fireship-walkthrough
+    name: Fireship walkthrough
+    title: Who turns off the ghost shift?
+    description: "Close an inbox and its unread counter should clock out too. Watch Vue Vapor take one branch apart, line by line, with Bella narrating."
+    command: /fireship-walkthrough
+    example: vue-fireship
+    instruction: "Predict what happens to the counter before the code reveal. English captions are available in the player."
   - id: reverse-design
     name: Reverse design
     title: Read the design hiding in the diff.
@@ -59,7 +66,7 @@ showcase:
   action: { label: Read all three runs, href: /showcase/ }
 install:
   title: Bring your own monster.
-  description: "Free, open-source skills. Your existing coding agent. Start with one format, or run /code-unpacked for all five."
+  description: "Install a single skill for your coding agent, or use /code-unpacked for the five-format review bundle."
   command: npx skills add sandoche/agentic-code-unpacked
   usage: /walkthrough pr https://github.com/owner/repo/pull/123 --draft
   codexUsage: $walkthrough pr https://github.com/owner/repo/pull/123 --draft
@@ -90,7 +97,7 @@ faq:
     - question: Is it free?
       answer: "The software is free, open source and MIT licensed, including commercial use. Your agent, model provider and image-generation service may charge for usage."
     - question: What do comics and video need?
-      answer: "Comics need an available image-generation tool. Without one, the workflow can retain its storyboard and prompts. Optional video export needs FFmpeg; the interactive HTML does not."
+      answer: "Comics use an image-generation tool. Narrated videos use FFmpeg, uv and Kokoro-82M's Bella voice. The first render downloads the model and voices. Playback only needs a video player."
 footer:
   description: "Make the change understandable. Then make the call."
   note: "Built for the moment before “looks good to me.”"

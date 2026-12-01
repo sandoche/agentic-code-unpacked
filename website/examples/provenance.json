@@ -175,6 +175,19 @@
       "src": "/examples/react-comic/index.html",
       "bytes": 2259259,
       "sha256": "94c10027b51364262af203cca388cecad3556d5d5079f3f915e1639c15bd8316"
+    },
+    {
+      "id": "vue-fireship",
+      "run": "vue",
+      "format": "fireship-walkthrough",
+      "title": "Vue Vapor and the ghost shift",
+      "scope": "An 85-second tour of conditional branch cleanup in the pinned Vue Vapor PR, narrated by Kokoro Bella.",
+      "src": "/examples/vue-fireship/walkthrough.mp4",
+      "poster": "/examples/vue-fireship/poster.jpg",
+      "captions": "/examples/vue-fireship/captions.vtt",
+      "transcript": "/examples/vue-fireship/transcript.html",
+      "bytes": 3193579,
+      "sha256": "4235d0f92a1169da550ee11a15bf606527a980433721cc40df2f9b8cc650dc30"
     }
   ]
 }

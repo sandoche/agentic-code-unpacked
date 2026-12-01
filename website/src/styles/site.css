@@ -443,6 +443,12 @@ code {
   border: 0;
   background: var(--ink);
 }
+.real-example video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
 .real-example[data-example="react-map"] iframe {
   height: 720px;
 }

@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.679
+You close your inbox. Is its unread counter
+still on the clock?
+
+00:00:03.792 --> 00:00:07.682
+If it is, congratulations. Your interface
+employs a ghost.
+
+00:00:07.792 --> 00:00:11.320
+Take an inbox with a counter inside a
+conditional branch.
+
+00:00:11.417 --> 00:00:15.415
+Flip one flag and the archive takes its place.
+Follow that switch.
+
+00:00:15.500 --> 00:00:20.075
+First, the compiler saves the condition.
+That's the question to ask later.
+
+00:00:20.167 --> 00:00:24.144
+It also saves the positive branch. That's what
+to build for a yes.
+
+00:00:24.250 --> 00:00:28.163
+Code generation turns the question into a
+function it can call.
+
+00:00:28.250 --> 00:00:32.365
+Each branch gets a builder. The archive is the
+optional second one.
+
+00:00:32.458 --> 00:00:37.384
+The generated code hands those pieces to a
+runtime helper called create if.
+
+00:00:37.500 --> 00:00:42.053
+At runtime, a render effect watches the
+condition in this dynamic case.
+
+00:00:42.167 --> 00:00:45.120
+When open goes false, it picks the archive
+builder.
+
+00:00:45.208 --> 00:00:49.944
+The fragment gets that builder. If the branch
+key is the same, it returns early.
+
+00:00:50.042 --> 00:00:52.585
+This time the key changed. Quick prediction.
+
+00:00:52.667 --> 00:00:56.826
+If Vue only removed the inbox from the page,
+who would stop its counter?
+
+00:00:56.917 --> 00:01:01.213
+Here it is. Stop the old scope. That shuts
+down its reactive effects.
+
+00:01:01.333 --> 00:01:05.780
+Then remove its nodes from the parent. The
+counter and its screen leave together.
+
+00:01:05.875 --> 00:01:08.066
+The replacement gets a fresh effect scope.
+
+00:01:08.167 --> 00:01:12.272
+Run the archive builder inside it, so its
+effects belong to this branch.
+
+00:01:12.375 --> 00:01:16.395
+Insert its nodes at the anchor, the bookmark
+for this spot on the page.
+
+00:01:16.500 --> 00:01:20.189
+Ask one review question. Who owns the work
+behind the screen?
+
+00:01:20.292 --> 00:01:24.956
+In this Vapor path, the branch scope does. End
+the shift, then swap the screen.

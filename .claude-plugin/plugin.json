@@ -1,6 +1,6 @@
 {
   "name": "code-unpacked",
-  "description": "Understand code through walkthroughs, architecture docs, interactive maps, quizzes, and comics.",
+  "description": "Understand code through narrated videos, walkthroughs, architecture docs, interactive maps, quizzes, and comics.",
   "version": "0.3.0",
   "author": { "name": "Sandoche" },
   "homepage": "https://codeunpacked.san.cx/",

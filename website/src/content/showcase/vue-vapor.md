@@ -10,6 +10,8 @@ seo:
   imageAlt: "Vue Vapor: 303 source files and 856 commits. A Code Unpacked case study."
 takeaway: "A diagram is useful when it tells you which boundary to inspect next—and gives you the source to inspect it."
 examples:
+  - id: vue-fireship
+    note: "Watch a later video run on the same pinned revision. Follow one conditional branch from the compiler to the code that stops its reactive effects."
   - id: vue-design
     note: "Open a design document and follow its diagrams back to the source. The compiler pipeline, branch replacement, component lifetime and renderer interop are separate questions with separate evidence."
   - id: vue-walkthrough

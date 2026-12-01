@@ -36,14 +36,15 @@ test('all released skills, runtimes, lockfiles, and plugin metadata share one ve
   }
 });
 
-test('website discovery publishes all six complete portable skills', async () => {
+test('website discovery publishes all seven complete portable skills', async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'unpacked-publish-'));
   try {
     await publishSkills(directory);
     const base = path.join(directory, '.well-known', 'agent-skills');
     const { skills } = JSON.parse(await readFile(path.join(base, 'index.json'), 'utf8'));
     assert.deepEqual(skills.map(item => item.name), SKILLS);
-    assert.equal(skills.length, 6);
+    assert.equal(skills.length, 7);
+    assert.ok(skills.find(item => item.name === 'fireship-walkthrough').files.includes('scripts/render.py'));
     for (const skill of skills) {
       assert.ok(skill.description.length > 0);
       assert.ok(skill.files.includes('SKILL.md'));

@@ -27,7 +27,7 @@ export const homepageSchema = z
           instruction: text,
         }),
       )
-      .length(5),
+      .length(6),
     showcase: z.object({ title: text, description: text, action: link }),
     install: z.object({
       title: text,
@@ -47,10 +47,10 @@ export const homepageSchema = z
     ui: z.object({ copy: text, copied: text, copyFallback: text }),
   })
   .superRefine((value, context) => {
-    if (new Set(value.skills.map((skill) => skill.id)).size !== 5)
+    if (new Set(value.skills.map((skill) => skill.id)).size !== value.skills.length)
       context.addIssue({
         code: "custom",
-        message: "Provide five unique skill sections",
+        message: "Skill sections need unique IDs",
         path: ["skills"],
       });
   });

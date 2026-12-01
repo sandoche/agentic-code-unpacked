@@ -1,6 +1,6 @@
 # 🧩 Code Unpacked
 
-Understand a PR or codebase through walkthroughs, architecture docs, interactive maps, quizzes, and comics. Use each format independently or generate all five with `/code-unpacked`.
+Understand a PR or codebase through a narrated video, interactive walkthrough, architecture docs, code map, quiz, or comic. Use `/fireship-walkthrough` for video or `/code-unpacked` for the five-format review bundle.
 
 ## 📦 Install
 
@@ -48,6 +48,7 @@ Start a new agent session after installation. Invoke a skill directly or ask you
 | --- | --- |
 | [/code-unpacked](docs/usage.md#all-formats) | All five formats from one source snapshot and shared analysis |
 | [/walkthrough](docs/usage.md#walkthrough) | A source-linked code tour; optional silent video with captions |
+| [/fireship-walkthrough](docs/usage.md#fireship-walkthrough) | A fast MP4 with Kokoro Bella narration, timed subtitles and a source-linked transcript |
 | [/reverse-design](docs/usage.md#reverse-design) | Architecture, behavior, and design documents with diagrams |
 | [/code-map](docs/usage.md#code-map) | An interactive map of files, functions, and relationships |
 | [/review-quiz](docs/usage.md#review-quiz) | A comprehension quiz with architecture diagrams, answers, and source references |
@@ -56,6 +57,7 @@ Start a new agent session after installation. Invoke a skill directly or ask you
 ```text
 /code-unpacked pr https://github.com/owner/repo/pull/123 --draft
 /walkthrough pr https://github.com/owner/repo/pull/123 --draft
+/fireship-walkthrough pr https://github.com/owner/repo/pull/123 --draft
 /reverse-design branch feature/login --base main
 /code-map codebase
 /review-quiz docs auth --files src/auth.ts --questions 8

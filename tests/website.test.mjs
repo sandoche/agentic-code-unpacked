@@ -24,7 +24,7 @@ test('production site exposes real viewers, source-backed articles, mobile layou
  const output=path.join(directory,'site');let browser,server;
  try{
   await run(process.execPath,[path.join(ROOT,'website/node_modules/astro/bin/astro.mjs'),'build','--outDir',output],{cwd:path.join(ROOT,'website'),env:{...process.env,CONTEXT:'production',DEPLOY_PRIME_URL:'https://preview.example.test'},windowsHide:true,timeout:180000,maxBuffer:4*1024*1024});
-  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain'};
+  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain','.mp4':'video/mp4','.vtt':'text/vtt'};
   server=createServer(async(request,response)=>{try{
    const pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname);
    const file=path.resolve(output,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));
